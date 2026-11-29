@@ -9,7 +9,8 @@
   - [Firefox and Thunderbird](#firefox-and-thunderbird)
     - [Firefox policy](#firefox-policy)
   - [Okular](#okular)
-    - [Validation](#validation)
+    - [Certificate validation in Okular](#certificate-validation-in-okular)
+    - [Online Validation](#online-validation)
   - [Root certificates](#root-certificates)
   - [Testing](#testing)
   - [FINEID as SSH key](#fineid-as-ssh-key)
@@ -129,7 +130,22 @@ Next Apply or OK and restart Okular, open _Tools_ menu and select _Digitally
 sign..._, draw an area for the signature (which FINEID wants to be big),
 select where to save the signed .pdf and enter the signing PIN a few times.
 
-### Validation
+### Certificate validation in Okular
+
+The _readers and cards_ menu in both applications displays the certificates on
+the card and by right clicking there is an export or save as button.
+
+_On Fedora_ I exported all four non-user certificates and placed them to
+`/etc/pki/ca-trust/source/anchors` and ran `sudo update-ca-trust` after which
+Okular accepted the FINEID signatures as valid.
+
+My earlier notes tell to
+`sudo mkdir -p /usr/local/share/ca-certificates/extra/`, drop the certificates
+there and `sudo update-ca-certificates`. They also state that `extra` may be
+replaced with whatever, so perhaps DVV would be more reasonable directory
+name.
+
+### Online Validation
 
 DVV provides a validator in three languages:
 
